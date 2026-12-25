@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Brooks' Theorem for Cubic Graphs of Girth at Least 4"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of
+    PentagonProblem.pentagon_problem.variants.three_cycle from
+    google-deepmind/formal-conjectures: every finite cubic graph of girth at least 4 admits
+    a graph homomorphism to the 3-cycle C_3 (equivalently, is 3-colourable). The proof
+    reduces to connected components, uses a distance-based greedy colouring extension for
+    subgraphs with maximum degree at most 3, glues components across cut vertices by colour
+    translation, and in the 2-connected case constructs a Lovász triple (r, x, y) via
+    minimal separating pieces in G - u.
+  authors:
+    - "Matheus Cavalcante Monteiro"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Matheus Cavalcante Monteiro"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C40", "05C60"]
+
+sources:
+  - title: "On colouring the nodes of a network"
+    authors:
+      - "R. L. Brooks"
+    type: "paper"
+    location: "Math. Proc. Cambridge Philos. Soc. 37 (1941), 194-197"
+    relationship: "independently-proves"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Proves Brooks' theorem: every connected graph with maximum degree Δ that is neither a
+      complete graph nor an odd cycle is Δ-colourable. Here we prove the Δ = 3, girth ≥ 4
+      special case (every finite cubic triangle-free graph is 3-colourable).
+  - title: "Three short proofs in graph theory"
+    authors:
+      - "László Lovász"
+    type: "paper"
+    location: "J. Combin. Theory Ser. B 19 (1975), 269-271"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Provides the greedy ordering / Lovász-triple proof strategy adapted here for finite
+      cubic triangle-free graphs.
+  - title: "Aspects of structural combinatorics (graph homomorphisms and their use)"
+    authors:
+      - "Jaroslav Nešetřil"
+    type: "paper"
+    location: "Taiwanese J. Math. 3 (1999), 381-423"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Formulates the pentagon problem (homomorphisms from high-girth cubic graphs to C_5),
+      for which Brooks' theorem gives the C_3 case at girth ≥ 4.
+  - title: "formal-conjectures: FormalConjectures/Other/PentagonProblem.lean"
+    type: "formalization"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Other/PentagonProblem.lean"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Other/PentagonProblem.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Verbatim source (Apache-2.0) of the unproved theorem statement
+      PentagonProblem.pentagon_problem.variants.three_cycle.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Other/PentagonProblem.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies the statement PentagonProblem.pentagon_problem.variants.three_cycle verbatim
+      from formal-conjectures and supplies a complete sorry-free Lean 4 / Mathlib proof.
+
+status:
+  scope: >-
+    Proves PentagonProblem.pentagon_problem.variants.three_cycle in full, matching the exact
+    statement in google-deepmind/formal-conjectures. Does not address the open C_5 or
+    Petersen graph homomorphism problems in the same file.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "Google Antigravity"
+      tool_setup: >-
+        AI agent selected the unclaimed target statement from formal-conjectures, structured
+        the Lovász-triple / greedy-extension proof for cubic triangle-free graphs, authored
+        the Lean 4 formalization, and verified compilation, axioms, metadata schema, and
+        Comparator checks locally.
+      cost:
+        wall_time: "under 1 hour (2026-12-25)"
+        spend_usd: "subscription-based"
+        hardware: "local machine (WSL2 Ubuntu 24.04)"
+      prompting_notes: >-
+        Human maintainer selected the target from formal-conjectures, authorized standalone
+        Palomar packaging, and reviewed the resulting repository before publication.
+  spend_usd: "subscription-based"
+  notes: >-
+    The human author directed target selection, authorized standalone Palomar packaging,
+    and reviewed the repository; the AI agent authored the Lean proof, ran local build and
+    Comparator verification, and prepared the repository metadata.
+
+fidelity:
+  divergences: >-
+    None known. The statement PentagonProblem.pentagon_problem.variants.three_cycle is
+    copied verbatim from google-deepmind/formal-conjectures using only standard Mathlib
+    definitions.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Mechanically verified in Lean 4 against Mathlib (zero sorry, only standard axioms
+    propext, Classical.choice, Quot.sound) and checked via lake comparator (including
+    independent kernels NanoDa and con-ron) comparing Solution against Challenge. The
+    statement was also compiled directly inside FormalConjectures/Other/PentagonProblem.lean
+    to confirm definitional agreement.
+
+alignment:
+  namespace: "PentagonProblem"
+  statements:
+    - source: "Brooks (1941), Δ = 3 girth ≥ 4 case; formal-conjectures FormalConjectures/Other/PentagonProblem.lean"
+      lean: "PentagonProblem.pentagon_problem.variants.three_cycle"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match with PentagonProblem.pentagon_problem.variants.three_cycle in google-deepmind/formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures for the formalized statement;
+  PalomarRegistry/PalomarTemplate for the repository template and verification checks.
