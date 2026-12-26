@@ -1,3 +1,13 @@
 module
 
-public import PentagonThreeCycle.Basic
+public import PentagonThreeCycle.Brooks
+public import PentagonThreeCycle.Threads
+public import PentagonThreeCycle.OddCycleMad
+public import PentagonThreeCycle.HomC5Fin5
+public import PentagonThreeCycle.HomC5Trees
+public import PentagonThreeCycle.HomC5MultiExit
+public import PentagonThreeCycle.HomC5Hubs
+public import PentagonThreeCycle.HomC5H3
+public import PentagonThreeCycle.HomC5H5
+public import PentagonThreeCycle.HomC5
+public import PentagonThreeCycle.Sharpness

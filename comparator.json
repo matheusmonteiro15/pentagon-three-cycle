@@ -2,7 +2,14 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "PentagonProblem.pentagon_problem.variants.three_cycle"
+    "PentagonProblem.brooks_theorem",
+    "PentagonProblem.brooks_theorem_complete",
+    "PentagonProblem.brooks_theorem_cliqueFree",
+    "PentagonProblem.pentagon_problem.variants.three_cycle",
+    "PentagonProblem.hom_odd_cycle_of_mad_lt",
+    "PentagonProblem.hom_C5_of_mad_lt_twelve_fifths",
+    "PentagonProblem.twelve_fifths_sharp",
+    "PentagonProblem.odd_cycle_mad_barrier"
   ],
   "definition_names": [],
   "permitted_axioms": [

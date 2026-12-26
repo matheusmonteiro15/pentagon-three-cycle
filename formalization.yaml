@@ -2,16 +2,23 @@
 version: "v0.4"
 
 project:
-  name: "Brooks' Theorem for Cubic Graphs of Girth at Least 4"
+  name: "Brooks' Theorem and Sharp Odd-Cycle Homomorphism Thresholds"
   description: >-
-    Standalone Lean 4 / Mathlib formalization of
-    PentagonProblem.pentagon_problem.variants.three_cycle from
-    google-deepmind/formal-conjectures: every finite cubic graph of girth at least 4 admits
-    a graph homomorphism to the 3-cycle C_3 (equivalently, is 3-colourable). The proof
-    reduces to connected components, uses a distance-based greedy colouring extension for
-    subgraphs with maximum degree at most 3, glues components across cut vertices by colour
-    translation, and in the 2-connected case constructs a Lovász triple (r, x, y) via
-    minimal separating pieces in G - u.
+    Standalone Lean 4 / Mathlib formalization of three interconnected landmarks in graph
+    colouring and sparse odd-cycle homomorphisms: (1) Brooks' theorem (1941) in full
+    generality across all degrees Δ ≥ 0 (including the classification of finite connected
+    2-regular graphs as cycle graphs, the clique-free form for all k ≥ 3, and the verbatim
+    formal-conjectures target PentagonProblem.pentagon_problem.variants.three_cycle);
+    (2) a general odd-cycle homomorphism theorem for all k ≥ 1 showing that odd girth ≥ 2k+1
+    and mad(G) < (4k-1)/(2k-1) imply G → C_{2k+1}; and (3) the sharp Borodin–Hartke–Ivanova–
+    Kostochka–West theorem (2008) that every finite triangle-free graph with mad(G) < 12/5
+    admits a homomorphism to C_5, together with an explicit unified sharpness barrier family
+    on Fin (6k-2) (giving the 10-vertex girth-5 subcubic barrier E_1 with exact mad = 12/5
+    and no homomorphism to C_5 at k = 2, and exact mad = 6k/(3k-1) with girth ≥ 2k+1 and no
+    homomorphism to C_{2k+1} for every k ≥ 1). The C_5 discharging proof develops a reusable
+    Type-B tree decomposition, a StrongPath transfer-matrix calculus over Fin 5, multi-exit
+    tree extension theorems (1, 2, and 3 exits), six hub reductions H1–H6, and global
+    integer-tenth discharging.
   authors:
     - "Matheus Cavalcante Monteiro"
   license: "Apache-2.0"
@@ -20,9 +27,28 @@ project:
 
 classification:
   arxiv: ["math.CO"]
-  msc2020: ["05C15", "05C40", "05C60"]
+  msc2020: ["05C15", "05C40", "05C60", "05C35"]
 
 sources:
+  - title: "Circular (5, 2)-coloring of sparse graphs"
+    authors:
+      - "O. V. Borodin"
+      - "S. G. Hartke"
+      - "A. O. Ivanova"
+      - "A. V. Kostochka"
+      - "D. B. West"
+    type: "paper"
+    location: "Sib. Èlektron. Mat. Izv. 5 (2008), 417-426"
+    relationship: "independently-proves"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Proves that every finite triangle-free graph (equivalently, girth ≥ 4) with
+      mad(G) < 12/5 admits a homomorphism to C_5 (equivalently, a (5,2)-colouring), and
+      exhibits the 10-vertex subcubic girth-5 barrier E_1 showing 12/5 is best possible.
+      Formalized here as hom_C5_of_mad_lt_twelve_fifths and twelve_fifths_sharp via a
+      self-contained Type-B tree decomposition, StrongPath transfer-matrix calculus,
+      multi-exit hub reductions H1–H6, and integer-tenth discharging.
   - title: "On colouring the nodes of a network"
     authors:
       - "R. L. Brooks"
@@ -32,9 +58,10 @@ sources:
     license: "unknown"
     author_endorsement: "n/a"
     note: >-
-      Proves Brooks' theorem: every connected graph with maximum degree Δ that is neither a
-      complete graph nor an odd cycle is Δ-colourable. Here we prove the Δ = 3, girth ≥ 4
-      special case (every finite cubic triangle-free graph is 3-colourable).
+      Proves Brooks' theorem in full generality across all maximum degrees Δ ≥ 0: every
+      finite connected graph that is neither complete nor an odd cycle is Δ-colourable.
+      Formalized here as brooks_theorem, brooks_theorem_complete, brooks_theorem_cliqueFree,
+      and the cubic girth ≥ 4 corollary pentagon_problem.variants.three_cycle.
   - title: "Three short proofs in graph theory"
     authors:
       - "László Lovász"
@@ -44,8 +71,8 @@ sources:
     license: "unknown"
     author_endorsement: "n/a"
     note: >-
-      Provides the greedy ordering / Lovász-triple proof strategy adapted here for finite
-      cubic triangle-free graphs.
+      Provides the greedy distance-based colouring extension, cut-vertex gluing, and
+      Lovász-triple proof strategy formalized here for all k ≥ 3 in PentagonThreeCycle.Brooks.
   - title: "Aspects of structural combinatorics (graph homomorphisms and their use)"
     authors:
       - "Jaroslav Nešetřil"
@@ -55,8 +82,20 @@ sources:
     license: "unknown"
     author_endorsement: "n/a"
     note: >-
-      Formulates the pentagon problem (homomorphisms from high-girth cubic graphs to C_5),
-      for which Brooks' theorem gives the C_3 case at girth ≥ 4.
+      Formulates the pentagon problem and situates odd-cycle homomorphism thresholds for
+      high-girth sparse graphs.
+  - title: "Density of 5/2-critical graphs"
+    authors:
+      - "Zdeněk Dvořák"
+      - "Luke Postle"
+    type: "paper"
+    location: "Combinatorica 37 (2017), 863-886"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Contextualizes the sharpness barrier E_1 (10 vertices, 12 edges, mad = 12/5) and
+      subsequent odd-cycle density thresholds beyond 12/5 for girth ≥ 5.
   - title: "formal-conjectures: FormalConjectures/Other/PentagonProblem.lean"
     type: "formalization"
     id: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Other/PentagonProblem.lean"
@@ -65,21 +104,27 @@ sources:
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
     note: >-
-      Verbatim source (Apache-2.0) of the unproved theorem statement
+      Verbatim source (Apache-2.0) of the statement
       PentagonProblem.pentagon_problem.variants.three_cycle.
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Other/PentagonProblem.lean"
     relationship: "builds-on"
     note: >-
-      Copies the statement PentagonProblem.pentagon_problem.variants.three_cycle verbatim
-      from formal-conjectures and supplies a complete sorry-free Lean 4 / Mathlib proof.
+      Preserves PentagonProblem.pentagon_problem.variants.three_cycle verbatim from
+      formal-conjectures and extends it to full Brooks' theorem, general odd-cycle
+      homomorphisms under mad < (4k-1)/(2k-1), the sharp Borodin–Hartke–Ivanova–Kostochka–West
+      12/5 theorem for C_5-homomorphisms, and exact odd-cycle sharpness barrier constructions.
 
 status:
   scope: >-
-    Proves PentagonProblem.pentagon_problem.variants.three_cycle in full, matching the exact
-    statement in google-deepmind/formal-conjectures. Does not address the open C_5 or
-    Petersen graph homomorphism problems in the same file.
+    Proves all eight headline theorems in Challenge.lean with zero sorry and only standard
+    Lean axioms: full Brooks' theorem (3 forms + formal-conjectures three_cycle corollary),
+    general odd-cycle homomorphisms below mad = (4k-1)/(2k-1) for all k ≥ 1, the sharp
+    Borodin–Hartke–Ivanova–Kostochka–West theorem (triangle-free and mad < 12/5 implies
+    homomorphism to C_5), and exact sharpness barrier graphs for C_5 (mad = 12/5) and all
+    C_{2k+1} (mad = 6k/(3k-1)). Does not resolve Nešetřil's open pentagon problem for
+    arbitrary high-girth cubic graphs (which have mad = 3).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -93,49 +138,91 @@ automation:
       models: ["Gemini (Google)"]
       framework: "Google Antigravity"
       tool_setup: >-
-        AI agent selected the unclaimed target statement from formal-conjectures, structured
-        the Lovász-triple / greedy-extension proof for cubic triangle-free graphs, authored
-        the Lean 4 formalization, and verified compilation, axioms, metadata schema, and
-        Comparator checks locally.
+        AI agent designed and formalized the full Brooks' theorem proof, the maximal-thread
+        contraction infrastructure, the general odd-cycle homomorphism theorem, the complete
+        StrongPath / Type-B tree / multi-exit / H1–H6 discharging proof of the 12/5 C_5
+        theorem, and the unified subdivided-K_4 sharpness family; verified compilation with
+        lake --wfail build, axiom checks, metadata checks, and 3-kernel lake comparator.
       cost:
-        wall_time: "under 1 hour (2026-12-25)"
+        wall_time: "approx. 12 hours across 2026-12-25 to 2026-12-26"
         spend_usd: "subscription-based"
         hardware: "local machine (WSL2 Ubuntu 24.04)"
       prompting_notes: >-
-        Human maintainer selected the target from formal-conjectures, authorized standalone
-        Palomar packaging, and reviewed the resulting repository before publication.
+        After the initial single-corollary submission was rejected on notability, the human
+        maintainer directed expanding the formalization to full Brooks' theorem plus deep
+        C_5 and odd-cycle homomorphism results, and reviewed the repository before
+        publication.
   spend_usd: "subscription-based"
   notes: >-
-    The human author directed target selection, authorized standalone Palomar packaging,
-    and reviewed the repository; the AI agent authored the Lean proof, ran local build and
-    Comparator verification, and prepared the repository metadata.
+    The human author directed the mathematical scope expansion and reviewed the repository;
+    the AI agent designed the proof architecture, authored all Lean modules, and ran full
+    local verification including three-kernel Comparator replay.
 
 fidelity:
   divergences: >-
-    None known. The statement PentagonProblem.pentagon_problem.variants.three_cycle is
-    copied verbatim from google-deepmind/formal-conjectures using only standard Mathlib
-    definitions.
+    None known. All eight statements in Challenge.lean use only standard Mathlib definitions
+    (zero custom definitions), and PentagonProblem.pentagon_problem.variants.three_cycle is
+    preserved bit-for-bit verbatim from google-deepmind/formal-conjectures. Note that
+    hom_C5_of_mad_lt_twelve_fifths states mad(G) < 12/5 in equivalent cleared-denominator
+    integer form 5 * e(G[S]) < 6 * |S| for all nonempty S (and analogously for
+    hom_odd_cycle_of_mad_lt, twelve_fifths_sharp, and odd_cycle_mad_barrier), avoiding
+    rational division in the challenge surface.
 
 review:
   status: "self-assessed"
   reviewers:
     - "none"
   notes: >-
-    Mechanically verified in Lean 4 against Mathlib (zero sorry, only standard axioms
-    propext, Classical.choice, Quot.sound) and checked via lake comparator (including
-    independent kernels NanoDa and con-ron) comparing Solution against Challenge. The
-    statement was also compiled directly inside FormalConjectures/Other/PentagonProblem.lean
-    to confirm definitional agreement.
+    Mechanically verified in Lean 4 against Mathlib (zero sorry, zero warnings under
+    lake --wfail build, only standard axioms propext, Classical.choice, Quot.sound) and
+    checked via lake comparator across Lean's kernel, NanoDa, and con-ron comparing
+    Solution against Challenge.
 
 alignment:
   namespace: "PentagonProblem"
   statements:
+    - source: "Brooks (1941), Δ ≥ 3 case"
+      lean: "PentagonProblem.brooks_theorem"
+      module: "Challenge"
+      status: "proved"
+      note: "Full connected Δ ≥ 3 Brooks' theorem via Lovász's proof."
+    - source: "Brooks (1941), complete theorem for all Δ ≥ 0"
+      lean: "PentagonProblem.brooks_theorem_complete"
+      module: "Challenge"
+      status: "proved"
+      note: "Complete Brooks' theorem handling Δ = 0, 1, 2 (via classification of finite connected 2-regular graphs as cycle graphs) and Δ ≥ 3."
+    - source: "Brooks (1941), clique-free corollary for arbitrary finite graphs"
+      lean: "PentagonProblem.brooks_theorem_cliqueFree"
+      module: "Challenge"
+      status: "proved"
+      note: "For all k ≥ 3, Δ(G) ≤ k and CliqueFree (k + 1) imply k-colourability without assuming connectedness."
     - source: "Brooks (1941), Δ = 3 girth ≥ 4 case; formal-conjectures FormalConjectures/Other/PentagonProblem.lean"
       lean: "PentagonProblem.pentagon_problem.variants.three_cycle"
       module: "Challenge"
       status: "proved"
-      note: "Exact match with PentagonProblem.pentagon_problem.variants.three_cycle in google-deepmind/formal-conjectures."
+      note: "Verbatim match with PentagonProblem.pentagon_problem.variants.three_cycle in google-deepmind/formal-conjectures."
+    - source: "General sparse odd-cycle homomorphism theorem (thread-contraction discharging)"
+      lean: "PentagonProblem.hom_odd_cycle_of_mad_lt"
+      module: "Challenge"
+      status: "proved"
+      note: "For all k ≥ 1, odd girth ≥ 2k + 1 and mad(G) < (4k - 1)/(2k - 1) imply G → C_{2k+1}."
+    - source: "Borodin–Hartke–Ivanova–Kostochka–West (2008), Main Theorem"
+      lean: "PentagonProblem.hom_C5_of_mad_lt_twelve_fifths"
+      module: "Challenge"
+      status: "proved"
+      note: "Sharp threshold: every finite triangle-free graph with mad(G) < 12/5 admits a homomorphism to C_5."
+    - source: "Borodin–Hartke–Ivanova–Kostochka–West (2008), sharpness graph E_1"
+      lean: "PentagonProblem.twelve_fifths_sharp"
+      module: "Challenge"
+      status: "proved"
+      note: "Explicit 10-vertex, 12-edge subcubic girth-5 graph with exact mad = 12/5 and no homomorphism to C_5."
+    - source: "Subdivided-K_4 odd-cycle sharpness barrier family"
+      lean: "PentagonProblem.odd_cycle_mad_barrier"
+      module: "Challenge"
+      status: "proved"
+      note: "For every k ≥ 1, explicit (6k - 2)-vertex subcubic graph of girth ≥ 2k + 1 with exact mad = 6k/(3k - 1) and no homomorphism to C_{2k+1}."
 
 acknowledgements: >-
-  Mathlib; google-deepmind/formal-conjectures for the formalized statement;
-  PalomarRegistry/PalomarTemplate for the repository template and verification checks.
+  Mathlib; google-deepmind/formal-conjectures for the statement
+  pentagon_problem.variants.three_cycle; PalomarRegistry/PalomarTemplate for the
+  repository template and verification checks.
